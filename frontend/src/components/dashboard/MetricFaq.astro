@@ -1,0 +1,44 @@
+---
+const faqs = [
+  {
+    question: 'What is CTL?',
+    answer: 'CTL is chronic training load, a longer-term view of fitness built from recent training stress. Higher CTL usually means more durable fitness, but it should rise gradually.'
+  },
+  {
+    question: 'What is ATL?',
+    answer: 'ATL is acute training load, a short-term fatigue signal. When ATL runs far above CTL, you are carrying more recent load than your base may comfortably absorb.'
+  },
+  {
+    question: 'What is form?',
+    answer: 'Form is CTL minus ATL. Positive form usually means fresher legs; deeply negative form can point to accumulated fatigue and higher recovery need.'
+  },
+  {
+    question: 'How is projected fitness calculated?',
+    answer: 'Projected CTL, ATL, and form use intervals.icu future wellness values when available, including planned training impact. If those values are missing, Formd falls back to a simple 14-day trend estimate.'
+  },
+  {
+    question: 'What does readiness mean?',
+    answer: 'Readiness blends load, HRV, resting heart rate, and recent context into a same-day signal. Treat it as a decision aid alongside sleep, soreness, and planned workout intent.'
+  },
+  {
+    question: 'Why do distance, elevation, and steps differ from activities?',
+    answer: 'Workout distance comes from logged activities. Step distance is estimated separately, so weekly totals can combine workout movement and everyday movement.'
+  }
+];
+---
+<article class="panel metric-faq">
+  <div class="panel-head">
+    <div>
+      <p class="kicker">Metric guide</p>
+      <h2>FAQ</h2>
+    </div>
+  </div>
+  <div class="faq-list">
+    {faqs.map((item, index) => (
+      <details class="faq-item" open={index === 0}>
+        <summary>{item.question}</summary>
+        <p>{item.answer}</p>
+      </details>
+    ))}
+  </div>
+</article>

@@ -1,0 +1,29 @@
+---
+import ActivityModal from './ActivityModal.astro';
+import DashboardHeader from './DashboardHeader.astro';
+import FitnessPanel from './FitnessPanel.astro';
+import MetricFaq from './MetricFaq.astro';
+import MetricSummary from './MetricSummary.astro';
+import RecentPanel from './RecentPanel.astro';
+import RecordsPanel from './RecordsPanel.astro';
+---
+<main>
+  <DashboardHeader />
+  <MetricSummary />
+
+  <section class="dashboard">
+    <div class="main-stack">
+      <FitnessPanel />
+    </div>
+
+    <div class="side-stack">
+      <RecordsPanel />
+    </div>
+
+    <RecentPanel />
+    <MetricFaq />
+  </section>
+</main>
+
+<ActivityModal />
+<script is:inline src="/scripts/dashboard.js"></script>

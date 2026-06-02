@@ -1,0 +1,47 @@
+---
+import ChatInterface from '../components/ChatInterface.tsx';
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formd Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style is:global>
+    :root {
+      --background: #0A0A0A; --foreground: #FAFAFA; --muted-foreground: #737373;
+      --accent: #FF3D00; --accent-foreground: #0A0A0A; --border: #262626; --input: #1A1A1A;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Inter Tight", Inter, system-ui, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      letter-spacing: 0;
+    }
+    .shell { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 4vw, 2rem); border-bottom: 1px solid var(--border); }
+    h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: .85; text-transform: uppercase; font-weight: 900; }
+    h1 span { color: var(--accent); }
+    a { color: var(--muted-foreground); font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: .75rem; text-transform: uppercase; letter-spacing: .14em; text-underline-offset: 6px; }
+    #coach { min-height: 0; }
+    #coach > astro-island { display: block; height: 100%; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>For<span>md</span> coach</h1>
+      <a href="/">Dashboard</a>
+    </header>
+    <section id="coach">
+      <ChatInterface client:only="react" />
+    </section>
+  </main>
+</body>
+</html>

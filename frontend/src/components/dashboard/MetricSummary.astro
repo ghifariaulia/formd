@@ -1,0 +1,49 @@
+---
+const stats = [
+  { label: 'CTL', id: 'ctl', help: 'Current fitness' },
+  { label: 'ATL', id: 'atl', help: 'Current fatigue' },
+  { label: 'Form', id: 'form', help: 'Fitness minus fatigue' },
+  { label: 'Week km', id: 'weekly-distance', helpId: 'weekly-distance-detail', help: 'Steps + workouts est.' },
+  { label: 'Elev', id: 'weekly-elevation', help: 'Last 7 days' },
+  { label: 'Steps', id: 'weekly-steps', help: 'Last 7 days' },
+];
+---
+<section class="top-grid">
+  <article class="readiness-card">
+    <div class="readiness-score-block">
+      <p class="kicker" id="readiness-label">Loading readiness</p>
+      <div class="score"><span id="readiness-score">--</span><small>/100</small></div>
+    </div>
+    <div class="projection-card" aria-label="Projected fitness">
+      <div class="projection-head">
+        <p class="kicker">Projected fitness</p>
+        <span id="fitness-projection-date">14d</span>
+      </div>
+      <div class="projection-values">
+        <div>
+          <strong id="fitness-now">--</strong>
+          <span>Now</span>
+        </div>
+        <div>
+          <strong id="fitness-projection">--</strong>
+          <span>Projected CTL</span>
+        </div>
+      </div>
+      <div class="projection-bar" aria-hidden="true">
+        <span id="fitness-projection-bar"></span>
+      </div>
+      <p class="projection-note" id="fitness-projection-note">Waiting for fitness curve.</p>
+    </div>
+    <p class="status" id="status">Loading Formd data...</p>
+  </article>
+
+  <section class="stat-grid" aria-label="Training metrics">
+    {stats.map((stat) => (
+      <div class="stat">
+        <p class="kicker">{stat.label}</p>
+        <strong id={stat.id}>--</strong>
+        <span id={stat.helpId}>{stat.help}</span>
+      </div>
+    ))}
+  </section>
+</section>
